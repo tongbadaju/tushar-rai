@@ -10,8 +10,8 @@ const profile = {
 };
 
 const about = {
-  description: "I am a developer and entrepreneur based in Sikkim with a Computer Science & Engineering background. Currently, I'm co-founding Propotee, a proptech startup revolutionizing the property marketplace. I'm passionate about building accessible, user-friendly products that solve real problems. When I'm not coding, you'll find me riding or at the gym.",
-  shortDescription: "Co-Founder at Propotee. Building accessible and user-friendly digital experiences."
+  description: "I am a developer based in Sikkim with a Computer Science & Engineering background. I'm passionate about building accessible, user-friendly products that solve real problems. When I'm not coding, you'll find me riding or at the gym.",
+  shortDescription: "Front-End Developer building accessible and user-friendly digital experiences."
 };
 
 const social = [
@@ -99,16 +99,6 @@ const skills = [
 
 const works = [
   {
-    title: 'Propotee (Coming Soon)',
-    description:
-      'A modern proptech SaaS real estate marketplace that directly connects tenants with property owners, eliminating intermediaries and brokerage fees. We bridge the gap in the market by facilitating direct communication, ensuring a frictionless, transparent, and verified property marketplace.',
-    year: 2025,
-    role: 'Co-Founder',
-    image: 'images/works/propotee.avif',
-    demo: 'https://propotee.com',
-    techStack: 'Angular, TailwindCSS, Django, PostgreSQL'
-  },
-  {
     title: 'Excise Dept Website Revamp',
     description:
       "Collaborated with a team to revamp the Government of Sikkim's Excise Department website, delivering a scalable full-stack solution. Built secure, role-based dashboards and a responsive, accessible UI. Automated license workflows with API-driven forms and dynamic data handling and improved the overall user experience.",
@@ -116,6 +106,26 @@ const works = [
     role: 'Lead Developer',
     image: 'images/works/excise.avif',
     techStack: 'Angular, Django, PostgreSQL'
+  },
+  {
+    title: 'Propotee',
+    description:
+      'A modern proptech SaaS real estate marketplace that directly connects tenants with property owners, eliminating intermediaries and brokerage fees. We bridge the gap in the market by facilitating direct communication, ensuring a frictionless, transparent, and verified property marketplace.',
+    year: 2025,
+    role: 'Full-Stack Developer',
+    image: 'images/works/propotee.avif',
+    demo: 'https://propotee.com',
+    techStack: 'Angular, TailwindCSS, Django, PostgreSQL'
+  },
+  {
+    title: 'Sikkimpedia',
+    description:
+      'An all-in-one digital guide and discovery platform for Sikkim. Curates essential travel routes, local culture, hidden gems, and heritage into a centralized, accessible web experience—designed with fast search and an intuitive, mobile-first interface.',
+    year: 2026,
+    role: 'Front-End Developer',
+    image: 'images/works/sikkimpedia.avif',
+    demo: 'https://sikkimpedia.vercel.app',
+    techStack: 'React, Vite, TailwindCSS'
   },
   {
     title: 'Designer Portfolio',
@@ -163,15 +173,6 @@ const works = [
 ];
 
 const experiences = [
-  {
-    title: 'Co-Founder',
-    date: '2025 - Present',
-    description: 'Co-founding Propotee, a proptech startup revolutionizing the property marketplace. Building accessible and user-friendly digital experiences.',
-    icon: 'images/depts/propotee.png', 
-    iconType: 'img',
-    organization: 'Propotee',
-    bullets: [],
-  },
   {
     title: 'Freelance Developer',
     date: 'July 2025 - Present',

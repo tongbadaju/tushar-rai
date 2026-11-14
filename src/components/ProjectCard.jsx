@@ -1,55 +1,100 @@
 import React from 'react';
 import { skills } from '../content';
 
-// Helper to map tech stack strings to icons
-const getTechIcon = (techName) => {
+// Helper to map tech stack strings to skill objects (icon + name)
+const getTechSkill = (techName) => {
   const normalizedTech = techName.toLowerCase().trim();
-  
+
   // Direct match
   const skill = skills.find(s => s.name.toLowerCase() === normalizedTech);
-  if (skill) return skill.icon;
-  
-  // Partial match (e.g. "Django" matching "Django")
+  if (skill) return skill;
+
+  // Partial match
   const partial = skills.find(s => normalizedTech.includes(s.name.toLowerCase()));
-  return partial ? partial.icon : null;
+  return partial || null;
 };
 
-export default function ProjectCard({ work, reverse = false }) {
+export default function ProjectCard({ work, reverse = false, index = 0 }) {
   const techList = work.techStack.split(',').map(t => t.trim());
+  const displayIndex = String(index + 1).padStart(2, '0');
 
   return (
-    <div className={`group relative grid md:grid-cols-2 gap-8 lg:gap-16 items-center ${reverse ? 'md:direction-rtl' : ''}`}>
-      
-      {/* Background Decor (Optional specific glow for each card) */}
-      <div className={`absolute top-1/2 -translate-y-1/2 ${reverse ? 'right-0 translate-x-1/4' : 'left-0 -translate-x-1/4'} w-96 h-96 bg-[var(--color-primary)]/5 blur-[100px] rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
+    <div
+      className={`reveal group relative grid md:grid-cols-2 gap-8 lg:gap-16 items-center ${
+        reverse ? 'md:direction-rtl' : ''
+      }`}
+    >
+      {/* Background Glow */}
+      <div
+        className={`absolute top-1/2 -translate-y-1/2 ${
+          reverse ? 'right-0 translate-x-1/4' : 'left-0 -translate-x-1/4'
+        } w-96 h-96 bg-[var(--color-primary)]/5 blur-[100px] rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700`}
+      />
 
       {/* Image Section */}
       <div className={`relative ${reverse ? 'md:order-2' : ''}`}>
-        <div className="relative rounded-2xl overflow-hidden border border-white/10 group-hover:border-[var(--color-primary)]/30 transition-colors duration-500">
-          
-          {/* Image Overlay/Tint */}
-          <div className="absolute inset-0 bg-[#0a0a0a]/20 group-hover:bg-transparent transition-colors duration-500 z-10" />
-          
-          <img
-            src={work.image}
-            alt={work.title}
-            className="w-full aspect-[16/10] object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-        </div>
+        {work.demo ? (
+          <a
+            href={work.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block relative rounded-2xl overflow-hidden border border-white/10 group-hover:border-[var(--color-primary)]/40 transition-all duration-500 group/img shadow-2xl cursor-pointer"
+            tabIndex={-1}
+            aria-label={`Visit ${work.title}`}
+          >
+            {/* Subtle gradient overlay with floating pill on hover */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-500 z-10 flex items-center justify-center">
+              <span className="px-4 py-2 rounded-full bg-black/80 backdrop-blur-md border border-[var(--color-primary)]/30 text-xs font-semibold tracking-wider text-[var(--color-primary)] transform translate-y-2 group-hover/img:translate-y-0 opacity-0 group-hover/img:opacity-100 transition-all duration-300 shadow-lg">
+                VIEW PROJECT ↗
+              </span>
+            </div>
+
+            <img
+              src={work.image}
+              alt={work.title}
+              className="w-full aspect-[16/10] object-cover transform transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+          </a>
+        ) : (
+          <div className="relative rounded-2xl overflow-hidden border border-white/10 group-hover:border-white/20 transition-all duration-500 shadow-2xl">
+            <img
+              src={work.image}
+              alt={work.title}
+              className="w-full aspect-[16/10] object-cover transform transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            />
+          </div>
+        )}
       </div>
 
       {/* Content Section */}
-      <div className={`relative z-10 space-y-6 ${reverse ? 'md:order-1 md:text-right' : ''}`}>
-        
-        {/* Header */}
+      <div
+        className={`relative z-10 space-y-6 ${
+          reverse ? 'md:order-1 md:text-right' : ''
+        }`}
+      >
+        {/* Large faded index number for visual depth */}
+        <span
+          className={`absolute -top-10 ${
+            reverse ? 'right-0' : 'left-0'
+          } text-8xl font-bold heading-text text-white/[0.05] pointer-events-none select-none leading-none`}
+        >
+          {displayIndex}
+        </span>
+
+        {/* Header: Year · Role */}
         <div className="space-y-3">
-          <div className={`flex items-center gap-3 text-xs font-medium tracking-widest text-[var(--color-primary)] uppercase ${reverse ? 'md:justify-end' : ''}`}>
+          <div
+            className={`flex items-center gap-3 text-xs font-medium tracking-widest text-[var(--color-primary)] uppercase ${
+              reverse ? 'md:justify-end' : ''
+            }`}
+          >
             <span>{work.year}</span>
             <span className="w-1 h-1 rounded-full bg-current" />
             <span>{work.role}</span>
           </div>
-          
-          <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold heading-text text-white group-hover:text-[var(--color-primary)] transition-colors duration-300">
+
+          {/* Title */}
+          <h3 className="text-3xl md:text-4xl font-bold heading-text text-white group-hover:text-[var(--color-primary)] transition-colors duration-300">
             {work.title}
           </h3>
         </div>
@@ -59,28 +104,38 @@ export default function ProjectCard({ work, reverse = false }) {
           {work.description}
         </p>
 
-        {/* Tech Stack Icons/Pills */}
-        <div className={`flex flex-wrap gap-3 items-center pt-2 ${reverse ? 'md:justify-end' : ''}`}>
+        {/* Tech Stack Pills: icon + name */}
+        <div
+          className={`flex flex-wrap gap-2 items-center pt-2 ${
+            reverse ? 'md:justify-end' : ''
+          }`}
+        >
           {techList.map((tech, i) => {
-            const icon = getTechIcon(tech);
+            const skill = getTechSkill(tech);
             return (
-              <div 
-                key={i} 
-                className="group/tech relative flex items-center justify-center p-2 rounded-lg bg-white/5 border border-white/5 hover:border-[var(--color-primary)]/20 hover:bg-[var(--color-primary)]/10 transition-all duration-300"
-                title={tech}
+              <span
+                key={i}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-white/10 bg-white/5 text-[var(--text-secondary)] hover:border-[var(--color-primary)]/30 hover:text-white transition-all duration-300"
               >
-                {icon ? (
-                  <img src={icon} alt={tech} className="w-5 h-5 object-contain opacity-70 group-hover/tech:opacity-100 transition-opacity" />
-                ) : (
-                  <span className="text-xs font-medium text-[var(--text-secondary)] group-hover/tech:text-[var(--color-primary)] px-1">{tech}</span>
+                {skill?.icon && (
+                  <img
+                    src={skill.icon}
+                    alt={tech}
+                    className="w-3.5 h-3.5 object-contain"
+                  />
                 )}
-              </div>
+                {tech}
+              </span>
             );
           })}
         </div>
 
         {/* Links */}
-        <div className={`flex items-center gap-5 pt-4 ${reverse ? 'md:justify-end' : ''}`}>
+        <div
+          className={`flex items-center gap-5 pt-4 ${
+            reverse ? 'md:justify-end' : ''
+          }`}
+        >
           {work.demo && (
             <a
               href={work.demo}
@@ -103,7 +158,7 @@ export default function ProjectCard({ work, reverse = false }) {
               </svg>
             </a>
           )}
-          
+
           {work.github && (
             <a
               href={work.github}
@@ -115,7 +170,6 @@ export default function ProjectCard({ work, reverse = false }) {
             </a>
           )}
         </div>
-
       </div>
     </div>
   );

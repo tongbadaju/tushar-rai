@@ -38,8 +38,12 @@ const iconMap = {
 };
 
 export default function Footer() {
+    const [copied, setCopied] = React.useState(false);
+
     const handleCopy = () => {
         navigator.clipboard.writeText(profile.email);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
     };
 
     return (
@@ -47,63 +51,92 @@ export default function Footer() {
             {/* Gradient separator */}
             <div className="gradient-separator" />
             
-            <section className="py-20 lg:py-28">
-                <div id="contact" className="max-w-4xl w-full mx-auto px-4 text-center">
-                    {/* Section label */}
-                    <p className="section-title mb-4">Get in touch</p>
+            {/* CTA Section */}
+            <section className="py-24 lg:py-32">
+                <div id="contact" className="max-w-7xl w-full mx-auto px-4">
                     
-                    {/* Heading */}
-                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold heading-text mb-6">
-                        Let's work together
-                    </h2>
-                    
-                    {/* Description */}
-                    <p className="text-[var(--text-secondary)] text-sm md:text-base max-w-lg mx-auto mb-10">
-                        Feel free to reach out if you're looking for a developer, have a query, or simply want to connect.
-                    </p>
-
-                    {/* Email with glow */}
-                    <div className="flex justify-center items-center gap-3 mb-10">
-                        <a 
-                            href={`mailto:${profile.email}`}
-                            className="text-xl md:text-2xl lg:text-3xl font-bold hover:text-[var(--color-primary)] transition-colors duration-300"
-                        >
-                            {profile.email}
-                        </a>
-
-                        <div className="group relative">
-                            <button 
-                                onClick={handleCopy} 
-                                aria-label="Copy Email"
-                                className="cursor-pointer p-2 rounded-lg hover:bg-white/5 active:scale-90 transition-all duration-200"
-                            >
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="w-5 h-5 md:w-6 md:h-6 text-[var(--text-muted)] hover:text-[var(--color-primary)] transition-colors"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                >
-                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                                </svg>
-                            </button>
-                            <span className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-lg bg-white text-black text-xs font-medium shadow-lg opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 pointer-events-none whitespace-nowrap">
-                                Copy email
-                            </span>
-                        </div>  
+                    {/* Big CTA Heading */}
+                    <div className="reveal">
+                        <h2 className="text-6xl lg:text-8xl font-bold heading-text leading-none tracking-tight">
+                            LET'S WORK
+                        </h2>
+                        <h2 className="text-6xl lg:text-8xl font-bold heading-text leading-none tracking-tight mt-2">
+                            TOGET<span className="text-[var(--color-primary)]">HER</span>
+                        </h2>
                     </div>
 
-                    {/* Social links */}
-                    <div className="space-y-3">
-                        <p className="text-[var(--text-muted)] text-sm">
-                            Or find me on
-                        </p>
-                    
-                        <div className="flex justify-center gap-2">
+                    {/* Email + Copy */}
+                    <div className="reveal mt-12" style={{ transitionDelay: '100ms' }}>
+                        <div className="flex items-center gap-4 flex-wrap">
+                            <a 
+                                href={`mailto:${profile.email}`}
+                                className="text-2xl md:text-3xl lg:text-4xl font-bold hover:text-[var(--color-primary)] transition-colors duration-300"
+                            >
+                                {profile.email}
+                            </a>
+
+                            <div className="group relative">
+                                <button 
+                                    onClick={handleCopy} 
+                                    aria-label="Copy Email"
+                                    className="cursor-pointer p-2.5 rounded-xl hover:bg-white/5 active:scale-90 transition-all duration-200"
+                                >
+                                    {copied ? (
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            className="w-5 h-5 md:w-6 md:h-6 text-[var(--color-primary)]"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        >
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
+                                    ) : (
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            className="w-5 h-5 md:w-6 md:h-6 text-[var(--text-muted)] hover:text-[var(--color-primary)] transition-colors"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        >
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                        </svg>
+                                    )}
+                                </button>
+                                <span className={`absolute -top-10 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-xl transition-all duration-300 pointer-events-none whitespace-nowrap ${
+                                    copied 
+                                        ? 'bg-[var(--color-primary)] text-black opacity-100 scale-100 shadow-[0_0_15px_rgba(211,233,122,0.4)]' 
+                                        : 'bg-white text-black opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100'
+                                }`}>
+                                    {copied ? '✓ Copied to clipboard!' : 'Copy email'}
+                                </span>
+                            </div>  
+                        </div>
+                    </div>
+
+                    {/* Availability Indicator */}
+                    <div className="reveal mt-8" style={{ transitionDelay: '200ms' }}>
+                        <div className="flex items-center gap-3">
+                            <span className="relative flex h-3 w-3">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                            </span>
+                            <span className="text-sm text-[var(--text-secondary)]">
+                                Available for new projects
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Social Links */}
+                    <div className="reveal mt-12" style={{ transitionDelay: '300ms' }}>
+                        <div className="flex items-center gap-2">
                             {social.map(({ name, link }, idx) => (
                                 <a
                                     key={idx}
@@ -118,15 +151,21 @@ export default function Footer() {
                             ))}
                         </div>
                     </div>
+
                 </div>
             </section>
 
-            {/* Copyright */}
+            {/* Bottom Bar */}
             <div className="gradient-separator" />
-            <section className="py-6 text-center">
-                <p className="text-xs text-[var(--text-muted)]">
-                    © {new Date().getFullYear()} Tushar Rai. All rights reserved.
-                </p>
+            <section className="py-6">
+                <div className="max-w-7xl w-full mx-auto px-4 flex items-center justify-between">
+                    <p className="text-xs text-[var(--text-muted)]">
+                        © {new Date().getFullYear()} Tushar Rai. All rights reserved.
+                    </p>
+                    <p className="text-xs text-[var(--text-muted)]">
+                        Built with React
+                    </p>
+                </div>
             </section>
         </footer>
     )

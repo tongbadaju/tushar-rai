@@ -1,42 +1,71 @@
-import React from 'react'
-import { skills, works, profile, social, about } from '../content'
+import React from 'react';
+import { skills, works, profile, social, about } from '../content';
 import { NavLink } from 'react-router-dom';
 import ProjectCard from '../components/ProjectCard';
 import SEO from '../components/SEO';
 
 export default function Home() {
-
     const projectsToShow = works.slice(0, 3);
+    const reversedSkills = [...skills].reverse();
 
-    return(
+    const renderSkillItem = (skill, key) => (
+        <a
+            key={key}
+            href={skill.site || "#"}
+            target={skill.site ? "_blank" : "_self"}
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 px-4 py-2 hover:scale-110 transition-all duration-300 flex-shrink-0 group/skill cursor-pointer"
+        >
+            <img
+                src={skill.icon}
+                alt={`${skill.name} logo`}
+                className="w-6 h-6 md:w-8 md:h-8 object-contain opacity-75 group-hover/skill:opacity-100 transition-all duration-300 group-hover/skill:drop-shadow-[0_0_10px_rgba(211,233,122,0.4)]"
+            />
+            <span className="text-sm md:text-base font-medium text-[var(--text-secondary)] group-hover/skill:text-[var(--color-primary)] capitalize whitespace-nowrap transition-colors duration-300">
+                {skill.name}
+            </span>
+        </a>
+    );
+
+    return (
         <div className="pt-16">
             <SEO 
-              title="Tushar Rai | Co-Founder & Developer" 
+              title="Tushar Rai | Front-End Developer" 
               description={about.shortDescription} 
               name={profile.name} 
               type="website" 
             />
-            {/* Hero Section */}
-            <section className="min-h-[85vh] flex items-center py-16 md:py-24">
-                <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center max-w-6xl w-full mx-auto px-4">
-                    <div className="space-y-8 animate-fade-in-up">
+
+            {/* ═══════════════════════════════════════════
+                HERO SECTION
+            ═══════════════════════════════════════════ */}
+            <section className="min-h-[88vh] flex flex-col justify-center relative py-12 md:py-20">
+                <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center max-w-7xl w-full mx-auto px-4 sm:px-6">
+
+                    {/* Left — Text */}
+                    <div className="space-y-8 animate-slide-up">
                         <div className="space-y-4">
-                            <p className="section-title">Front-End Developer</p>
-                            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-semibold heading-text leading-tight">
-                                Hi, I'm <br/>
-                                <span className="text-gradient-primary">{profile.name}</span>.
+                            <p className="text-xs tracking-[0.25em] uppercase text-[var(--color-primary)] font-medium">
+                                Front-End Developer
+                            </p>
+
+                            <h1 className="text-6xl sm:text-7xl lg:text-9xl font-bold heading-text leading-[0.9] tracking-tight">
+                                TUSHAR<br/>
+                                <span className="text-gradient-primary">RAI</span>
                             </h1>
-                            <p className="text-[var(--text-secondary)] text-base md:text-lg max-w-md">
+
+                            <p className="text-[var(--text-secondary)] text-base md:text-lg max-w-lg leading-relaxed pt-1">
                                 {about.shortDescription}
                             </p>
-                        </div> 
+                        </div>
 
+                        {/* CTA Row */}
                         <div className="flex gap-3 items-center">
                             <a
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 href={profile.resume}
-                                className="inline-flex items-center gap-2 bg-[var(--color-primary)] px-5 py-3 rounded-full text-black font-semibold text-sm hover:glow-primary hover:scale-105 transition-all duration-300"
+                                className="inline-flex items-center gap-2 bg-[var(--color-primary)] px-6 py-3 rounded-full text-black font-semibold text-sm hover:glow-primary hover:scale-105 transition-all duration-300"
                             >
                                 <span>Resume</span>
                                 <svg
@@ -56,7 +85,7 @@ export default function Home() {
                             </a>
 
                             <a
-                                className="w-11 h-11 rounded-full bg-[var(--bg-card)] border border-white/10 flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-primary)]/30 transition-all duration-300"
+                                className="w-11 h-11 rounded-full bg-[var(--bg-card)] border border-white/10 flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-primary)]/30 hover:scale-105 transition-all duration-300"
                                 href={social[1].link}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -82,7 +111,7 @@ export default function Home() {
                             </a>
 
                             <a
-                                className="w-11 h-11 rounded-full bg-[var(--bg-card)] border border-white/10 flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-primary)]/30 transition-all duration-300"
+                                className="w-11 h-11 rounded-full bg-[var(--bg-card)] border border-white/10 flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-primary)]/30 hover:scale-105 transition-all duration-300"
                                 href={social[0].link}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -102,65 +131,70 @@ export default function Home() {
                                 </svg>
                             </a>
                         </div>
-
                     </div>
-                    
-                    {/* Image */}
-                    <div className="w-full flex md:justify-end animate-fade-in-up animation-delay-200">
-                        <div className="relative">
-                            <div className="absolute -inset-1 bg-gradient-to-br from-[var(--color-primary)]/20 via-transparent to-transparent rounded-2xl blur-xl opacity-50" />
+
+                    {/* Right — Avatar */}
+                    <div className="w-full flex md:justify-end animate-fade-in animation-delay-200">
+                        <div className="relative group">
+                            <div className="absolute -inset-3 bg-gradient-to-tr from-[var(--color-primary)]/20 via-transparent to-[var(--color-primary)]/10 rounded-3xl blur-2xl opacity-60 group-hover:opacity-90 transition-opacity duration-700" />
                             <img 
                                 width="384" 
                                 height="480" 
-                                className="relative max-w-sm w-full rounded-2xl shadow-2xl" 
+                                className="relative max-w-xs sm:max-w-sm w-full rounded-2xl border border-white/10 group-hover:border-[var(--color-primary)]/30 shadow-2xl object-cover transition-all duration-500" 
                                 src="images/avatar.avif" 
                                 alt="Tushar Rai" 
                                 fetchpriority="high"
                             />
                         </div>
                     </div>
-                
+
+                </div>
+
+                {/* Scroll indicator */}
+                <div className="hidden sm:flex absolute bottom-4 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--color-primary)] transition-colors">
+                    <span className="text-[10px] tracking-[0.25em] uppercase font-medium">Scroll</span>
+                    <svg
+                        className="w-4 h-4 animate-bounce"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                    </svg>
                 </div>
             </section>
 
             {/* Gradient separator */}
             <div className="gradient-separator" />
 
-            {/* Skills Section */}
-            <section className="py-20 md:py-28">
-                <div className="max-w-6xl w-full mx-auto px-4">
-
-                    <div className="text-center mb-14 space-y-4">
-                        <p className="section-title">Skills</p>
-                        <h2 className="text-2xl md:text-3xl font-semibold heading-text">
-                            Technologies I Work With
-                        </h2>
-                        <p className="text-[var(--text-secondary)] text-sm md:text-base max-w-md mx-auto">
-                            The skills, tools and technologies I am proficient in.
+            {/* ═══════════════════════════════════════════
+                SKILLS / TOOLKIT SECTION — Smooth Infinite Marquee
+            ═══════════════════════════════════════════ */}
+            <section className="py-20 md:py-28 overflow-hidden">
+                <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 mb-12">
+                    <div className="space-y-2 reveal">
+                        <p className="text-xs tracking-[0.25em] uppercase text-[var(--color-primary)] font-medium">
+                            Toolkit
                         </p>
+                        <h2 className="text-2xl md:text-3xl font-semibold heading-text">
+                            Technologies I work with
+                        </h2>
                     </div>
+                </div>
 
-                    <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-7 gap-6 md:gap-8">
-                        {skills.map((skill, index) => (
-                        <a
-                            key={index}
-                            href={skill.site || "#"}
-                            target={skill.site ? "_blank" : "_self"}
-                            rel="noopener noreferrer"
-                            className="group flex flex-col items-center gap-3"
-                        >
-                            <div className="w-14 h-14 md:w-16 md:h-16 flex items-center justify-center rounded-xl bg-[var(--bg-card)] border border-white/5 group-hover:border-[var(--color-primary)]/30 group-hover:bg-[var(--bg-card-hover)] transition-all duration-300 group-hover:scale-110">
-                                <img
-                                    src={skill.icon}
-                                    alt={`${skill.name} logo`}
-                                    className="w-8 h-8 md:w-10 md:h-10 object-contain"
-                                />
-                            </div>
-                            <p className="text-xs text-[var(--text-muted)] capitalize group-hover:text-[var(--text-secondary)] transition-colors">
-                                {skill.name}
-                            </p>
-                        </a>
-                        ))}
+                {/* Marquee Row 1 — Left to Right Infinite Stream */}
+                <div className="marquee-container mb-6">
+                    <div className="marquee-track-left flex gap-8 pr-8">
+                        {skills.map((skill, index) => renderSkillItem(skill, `r1-a-${index}`))}
+                        {skills.map((skill, index) => renderSkillItem(skill, `r1-b-${index}`))}
+                    </div>
+                </div>
+
+                {/* Marquee Row 2 — Right to Left Counter Stream */}
+                <div className="marquee-container">
+                    <div className="marquee-track-right flex gap-8 pr-8">
+                        {reversedSkills.map((skill, index) => renderSkillItem(skill, `r2-a-${index}`))}
+                        {reversedSkills.map((skill, index) => renderSkillItem(skill, `r2-b-${index}`))}
                     </div>
                 </div>
             </section>
@@ -168,29 +202,34 @@ export default function Home() {
             {/* Gradient separator */}
             <div className="gradient-separator" />
 
-            {/* Projects Section */}
+            {/* ═══════════════════════════════════════════
+                FEATURED PROJECTS SECTION
+            ═══════════════════════════════════════════ */}
             <section className="py-20 md:py-28">
-                <div className="max-w-6xl w-full mx-auto px-4">
-                    <div className="text-center mb-14 space-y-4">
-                        <p className="section-title">Featured Work</p>
-                        <h2 className="text-2xl md:text-3xl font-semibold heading-text">
-                            Selected Projects
-                        </h2>
-                        <p className="text-[var(--text-secondary)] text-sm md:text-base max-w-md mx-auto">
-                            Here are some projects that showcase my passion for building great digital experiences.
+                <div className="max-w-7xl w-full mx-auto px-4 sm:px-6">
+
+                    {/* Section header */}
+                    <div className="space-y-2 mb-16 reveal">
+                        <p className="text-xs tracking-[0.25em] uppercase text-[var(--color-primary)] font-medium">
+                            Selected Work
                         </p>
+                        <h2 className="text-2xl md:text-3xl font-semibold heading-text">
+                            Featured Projects
+                        </h2>
                     </div>
 
                     <div className="space-y-20 md:space-y-28">
                         {projectsToShow.map((work, index) => (
-                            <ProjectCard key={index} work={work} reverse={index % 2 === 1} />
+                            <div key={index} className="reveal">
+                                <ProjectCard work={work} reverse={index % 2 === 1} index={index} />
+                            </div>
                         ))}
                     </div>
 
-                    <div className="mt-16 md:mt-20 text-center">
+                    <div className="mt-16 md:mt-20 text-center reveal">
                         <NavLink 
                             to="/works" 
-                            className="group inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-full border border-[var(--color-primary)]/30 text-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-black transition-all duration-300"
+                            className="group inline-flex items-center gap-3 text-sm font-semibold px-8 py-3.5 rounded-full border border-[var(--color-primary)]/30 text-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-black hover:glow-primary-sm transition-all duration-300"
                         >
                             <span>View All Projects</span>
                             <svg 
@@ -207,5 +246,5 @@ export default function Home() {
 
             </section>
         </div>
-    )
+    );
 }

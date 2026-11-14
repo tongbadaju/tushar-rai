@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
+import { social } from '../content';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -14,10 +15,20 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [isMenuOpen]);
+
   const navItems = [
     { label: 'Home', path: '/' },
-    { label: 'About', path: '/about' },
     { label: 'Works', path: '/works' },
+    { label: 'About', path: '/about' },
     { label: 'Contact', path: '#contact' }
   ];
 
@@ -35,14 +46,14 @@ export default function Header() {
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       isScrolled ? 'glass-header shadow-lg' : 'bg-transparent'
     }`}>
-      <nav className="max-w-6xl w-full mx-auto flex items-center justify-between py-4 px-4 sm:px-6 lg:px-8">
+      <nav className="max-w-7xl w-full mx-auto flex items-center justify-between py-4 px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <NavLink 
           to="/" 
           className="hover:opacity-80 transition-opacity duration-300"
-          aria-label="Tushar"
+          aria-label="Tushar Rai Portfolio"
         >
-          <img src="/logo.svg" alt="TR" className="h-6.5 w-6.5" />
+          <img src="/logo.svg" alt="TR" className="h-7 w-7" />
         </NavLink>
 
         {/* Desktop Navigation */}
@@ -54,7 +65,7 @@ export default function Header() {
                   key={label}
                   href={path}
                   onClick={handleScrollToFooter}
-                  className="px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--color-primary)] link-underline transition-colors"
+                  className="relative px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--color-primary)] transition-colors"
                 >
                   {label}
                 </a>
@@ -65,9 +76,9 @@ export default function Header() {
                 key={label}
                 to={path}
                 className={({ isActive }) =>
-                  `px-4 py-2 text-sm font-medium transition-colors link-underline ${
+                  `relative px-4 py-2 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'text-[var(--color-primary)]'
+                      ? 'text-[var(--color-primary)] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:rounded-full after:bg-[var(--color-primary)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--color-primary)]'
                   }`
                 }
@@ -86,53 +97,88 @@ export default function Header() {
           aria-expanded={isMenuOpen}
           aria-label="Toggle navigation"
         >
-          <span className="sr-only">Toggle navigation</span>
-          <svg 
-            className={`size-5 transition-transform duration-300 ${isMenuOpen ? 'rotate-90 opacity-0' : 'rotate-0 opacity-100'}`} 
-            xmlns="http://www.w3.org/2000/svg" 
-            viewBox="0 0 24 24" 
-            stroke="currentColor" 
-            strokeWidth="2"
-            fill="none"
-          >
-            <line x1="3" x2="21" y1="6" y2="6" />
-            <line x1="3" x2="21" y1="12" y2="12" />
-            <line x1="3" x2="21" y1="18" y2="18" />
-          </svg>
-          <svg 
-            className={`size-5 absolute transition-transform duration-300 ${isMenuOpen ? 'rotate-0 opacity-100' : '-rotate-90 opacity-0'}`} 
-            xmlns="http://www.w3.org/2000/svg" 
-            viewBox="0 0 24 24" 
-            stroke="currentColor" 
-            strokeWidth="2"
-            fill="none"
-          >
-            <path d="M18 6 6 18" />
-            <path d="m6 6 12 12" />
-          </svg>
-        </button>
+            <span className="sr-only">Toggle navigation</span>
+            <svg 
+              className={`size-5 transition-transform duration-300 ${isMenuOpen ? 'rotate-90 opacity-0' : 'rotate-0 opacity-100'}`} 
+              xmlns="http://www.w3.org/2000/svg" 
+              viewBox="0 0 24 24" 
+              stroke="currentColor" 
+              strokeWidth="2" 
+              fill="none"
+            >
+              <line x1="3" x2="21" y1="6" y2="6" />
+              <line x1="3" x2="21" y1="12" y2="12" />
+              <line x1="3" x2="21" y1="18" y2="18" />
+            </svg>
+            <svg 
+              className={`size-5 absolute transition-transform duration-300 ${isMenuOpen ? 'rotate-0 opacity-100' : '-rotate-90 opacity-0'}`} 
+              xmlns="http://www.w3.org/2000/svg" 
+              viewBox="0 0 24 24" 
+              stroke="currentColor" 
+              strokeWidth="2" 
+              fill="none"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Gradient bottom border on scroll */}
+      {isScrolled && <div className="gradient-separator" />}
+
+      {/* Mobile Menu — Full-screen overlay with solid dark background */}
       <div 
-        className={`md:hidden overflow-hidden transition-all duration-400 ease-in-out ${
-          isMenuOpen ? 'max-h-[300px] opacity-100' : 'max-h-0 opacity-0'
+        className={`md:hidden fixed inset-0 z-50 w-full h-screen min-h-screen bg-[#0a0a0a] flex flex-col justify-between transition-opacity duration-300 ${
+          isMenuOpen 
+            ? 'opacity-100 pointer-events-auto' 
+            : 'opacity-0 pointer-events-none'
         }`}
-        style={{
-          backdropFilter: isMenuOpen ? 'blur(12px)' : 'blur(0px)',
-          WebkitBackdropFilter: isMenuOpen ? 'blur(12px)' : 'blur(0px)',
-          transition: 'backdrop-filter 400ms ease-in-out, -webkit-backdrop-filter 400ms ease-in-out'
-        }}
       >
-        <div className="px-4 py-4 space-y-1 border-t border-white/5 bg-[rgba(10,10,10,0.8)]">
-          {navItems.map(({ label, path }) => {
+        {/* Close button inside overlay */}
+        <div className="flex items-center justify-between py-4 px-4 sm:px-6">
+          <NavLink 
+            to="/" 
+            onClick={() => setIsMenuOpen(false)}
+            className="hover:opacity-80 transition-opacity duration-300"
+            aria-label="Home"
+          >
+            <img src="/logo.svg" alt="TR" className="h-7 w-7" />
+          </NavLink>
+          <button
+            type="button"
+            className="size-10 flex justify-center items-center rounded-lg hover:bg-white/5 transition-colors"
+            onClick={() => setIsMenuOpen(false)}
+            aria-label="Close navigation"
+          >
+            <svg 
+              className="size-5"
+              xmlns="http://www.w3.org/2000/svg" 
+              viewBox="0 0 24 24" 
+              stroke="currentColor" 
+              strokeWidth="2"
+              fill="none"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Centered nav links */}
+        <div className="flex-1 flex flex-col items-center justify-center gap-7 my-auto py-8">
+          {navItems.map(({ label, path }, index) => {
+            const animClass = isMenuOpen 
+              ? `animate-slide-up delay-${index + 1}` 
+              : 'opacity-0';
+
             if (path.startsWith('#')) {
               return (
                 <a
                   key={label}
                   href={path}
                   onClick={handleScrollToFooter}
-                  className="block px-4 py-3 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--color-primary)] hover:bg-white/5 rounded-lg transition-all"
+                  className={`text-3xl heading-text tracking-wider text-[var(--text-secondary)] hover:text-[var(--color-primary)] transition-colors ${animClass}`}
                 >
                   {label}
                 </a>
@@ -144,10 +190,10 @@ export default function Header() {
                 to={path}
                 onClick={() => setIsMenuOpen(false)}
                 className={({ isActive }) =>
-                  `block px-4 py-3 text-sm font-medium rounded-lg transition-all ${
+                  `text-3xl heading-text tracking-wider transition-colors ${animClass} ${
                     isActive
-                      ? 'text-[var(--color-primary)] bg-[var(--color-primary)]/10'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--color-primary)] hover:bg-white/5'
+                      ? 'text-[var(--color-primary)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--color-primary)]'
                   }`
                 }
               >
@@ -155,6 +201,21 @@ export default function Header() {
               </NavLink>
             );
           })}
+        </div>
+
+        {/* Social links at bottom of mobile menu */}
+        <div className={`pb-10 flex items-center justify-center gap-6 ${isMenuOpen ? 'animate-slide-up delay-5' : 'opacity-0'}`}>
+          {social.map(({ name, link }) => (
+            <a
+              key={name}
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--color-primary)] transition-colors"
+            >
+              {name}
+            </a>
+          ))}
         </div>
       </div>
     </header>
