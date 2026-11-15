@@ -129,7 +129,7 @@ export default function Header() {
 
       {/* Mobile Menu — Full-screen overlay with solid dark background */}
       <div 
-        className={`md:hidden fixed inset-0 z-50 w-full h-screen min-h-screen bg-[#0a0a0a] flex flex-col justify-between transition-opacity duration-300 ${
+        className={`md:hidden fixed inset-0 z-50 w-full h-[100dvh] bg-[#0a0a0a] flex flex-col justify-between overflow-y-auto transition-opacity duration-300 ${
           isMenuOpen 
             ? 'opacity-100 pointer-events-auto' 
             : 'opacity-0 pointer-events-none'
@@ -166,7 +166,7 @@ export default function Header() {
         </div>
 
         {/* Centered nav links */}
-        <div className="flex-1 flex flex-col items-center justify-center gap-7 my-auto py-8">
+        <div className="flex-1 flex flex-col items-center justify-center gap-5 sm:gap-7 my-auto py-4">
           {navItems.map(({ label, path }, index) => {
             const animClass = isMenuOpen 
               ? `animate-slide-up delay-${index + 1}` 
@@ -203,15 +203,18 @@ export default function Header() {
           })}
         </div>
 
-        {/* Social links at bottom of mobile menu */}
-        <div className={`pb-10 flex items-center justify-center gap-6 ${isMenuOpen ? 'animate-slide-up delay-5' : 'opacity-0'}`}>
+        {/* Social links at bottom of mobile menu (ample clearance above browser bars) */}
+        <div 
+          className={`shrink-0 pt-2 flex items-center justify-center gap-6 ${isMenuOpen ? 'animate-slide-up delay-5' : 'opacity-0'}`}
+          style={{ paddingBottom: 'max(2rem, calc(env(safe-area-inset-bottom, 0px) + 2rem))' }}
+        >
           {social.map(({ name, link }) => (
             <a
               key={name}
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--color-primary)] transition-colors"
+              className="text-xs uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--color-primary)] transition-colors py-1.5 px-2"
             >
               {name}
             </a>

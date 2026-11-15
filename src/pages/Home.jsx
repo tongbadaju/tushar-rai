@@ -7,6 +7,8 @@ import SEO from '../components/SEO';
 export default function Home() {
     const projectsToShow = works.slice(0, 3);
     const reversedSkills = [...skills].reverse();
+    // Offset skills for mobile 3rd row so it starts with a different sequence
+    const shiftedSkills = [...skills.slice(6), ...skills.slice(0, 6)];
 
     const renderSkillItem = (skill, key) => (
         <a
@@ -134,13 +136,13 @@ export default function Home() {
                     </div>
 
                     {/* Right — Avatar */}
-                    <div className="w-full flex md:justify-end animate-fade-in animation-delay-200">
+                    <div className="w-full flex justify-center md:justify-end animate-fade-in animation-delay-200">
                         <div className="relative group">
                             <div className="absolute -inset-3 bg-gradient-to-tr from-[var(--color-primary)]/20 via-transparent to-[var(--color-primary)]/10 rounded-3xl blur-2xl opacity-60 group-hover:opacity-90 transition-opacity duration-700" />
                             <img 
                                 width="384" 
                                 height="480" 
-                                className="relative max-w-xs sm:max-w-sm w-full rounded-2xl border border-white/10 group-hover:border-[var(--color-primary)]/30 shadow-2xl object-cover transition-all duration-500" 
+                                className="relative sm:max-w-sm w-full rounded-2xl border border-white/10 group-hover:border-[var(--color-primary)]/30 shadow-2xl object-cover transition-all duration-500" 
                                 src="images/avatar.avif" 
                                 alt="Tushar Rai" 
                                 fetchpriority="high"
@@ -183,18 +185,26 @@ export default function Home() {
                 </div>
 
                 {/* Marquee Row 1 — Left to Right Infinite Stream */}
-                <div className="marquee-container mb-6">
-                    <div className="marquee-track-left flex gap-8 pr-8">
+                <div className="marquee-container mb-4 md:mb-6">
+                    <div className="marquee-track-left flex gap-6 md:gap-8 pr-6 md:pr-8">
                         {skills.map((skill, index) => renderSkillItem(skill, `r1-a-${index}`))}
                         {skills.map((skill, index) => renderSkillItem(skill, `r1-b-${index}`))}
                     </div>
                 </div>
 
                 {/* Marquee Row 2 — Right to Left Counter Stream */}
-                <div className="marquee-container">
-                    <div className="marquee-track-right flex gap-8 pr-8">
+                <div className="marquee-container mb-4 md:mb-0">
+                    <div className="marquee-track-right flex gap-6 md:gap-8 pr-6 md:pr-8">
                         {reversedSkills.map((skill, index) => renderSkillItem(skill, `r2-a-${index}`))}
                         {reversedSkills.map((skill, index) => renderSkillItem(skill, `r2-b-${index}`))}
+                    </div>
+                </div>
+
+                {/* Marquee Row 3 — Left to Right (Mobile Only) */}
+                <div className="marquee-container md:hidden">
+                    <div className="marquee-track-left flex gap-6 pr-6">
+                        {shiftedSkills.map((skill, index) => renderSkillItem(skill, `r3-a-${index}`))}
+                        {shiftedSkills.map((skill, index) => renderSkillItem(skill, `r3-b-${index}`))}
                     </div>
                 </div>
             </section>
