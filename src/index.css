@@ -438,6 +438,12 @@ a:focus-visible, button:focus-visible {
   box-shadow: 0 0 0 4px rgba(211, 233, 122, 0.15);
 }
 
+/* Hide native cursor on desktop only when custom cursor is active */
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+
 /* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {

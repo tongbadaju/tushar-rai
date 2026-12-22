@@ -137,7 +137,7 @@ export default function Home() {
 
                     {/* Right — Avatar */}
                     <div className="w-full flex justify-center md:justify-end animate-fade-in animation-delay-200">
-                        <div className="relative group w-full max-w-xs sm:max-w-sm">
+                        <div className="relative group w-full md:max-w-sm">
                             <div className="absolute -inset-3 bg-gradient-to-tr from-[var(--color-primary)]/20 via-transparent to-[var(--color-primary)]/10 rounded-3xl blur-2xl opacity-60 group-hover:opacity-90 transition-opacity duration-700" />
                             <img 
                                 width="384" 

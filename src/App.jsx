@@ -27,6 +27,7 @@ function CustomCursor() {
     if (isTouchDevice || prefersReducedMotion) return;
 
     setVisible(true);
+    document.documentElement.classList.add('custom-cursor-active');
 
     let mouseX = 0;
     let mouseY = 0;
@@ -76,6 +77,7 @@ function CustomCursor() {
     animationId = requestAnimationFrame(animate);
 
     return () => {
+      document.documentElement.classList.remove('custom-cursor-active');
       window.removeEventListener('mousemove', onMouseMove);
       document.removeEventListener('mouseleave', onMouseLeave);
       cancelAnimationFrame(animationId);
