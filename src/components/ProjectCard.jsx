@@ -14,15 +14,14 @@ const getTechSkill = (techName) => {
   return partial || null;
 };
 
-export default function ProjectCard({ work, reverse = false, index = 0 }) {
+export default function ProjectCard({ work, reverse = false, index = 0, animateOnMount = false }) {
   const techList = work.techStack.split(',').map(t => t.trim());
   const displayIndex = String(index + 1).padStart(2, '0');
 
   return (
     <div
-      className={`reveal group relative grid md:grid-cols-2 gap-8 lg:gap-16 items-center ${
-        reverse ? 'md:direction-rtl' : ''
-      }`}
+      className={`${animateOnMount ? 'animate-fade-in' : 'reveal'} group relative grid md:grid-cols-2 gap-8 lg:gap-16 items-center`}
+      style={animateOnMount ? { animationDuration: '0.45s' } : undefined}
     >
       {/* Background Glow */}
       <div
@@ -52,6 +51,8 @@ export default function ProjectCard({ work, reverse = false, index = 0 }) {
             <img
               src={work.image}
               alt={work.title}
+              loading="lazy"
+              decoding="async"
               className="w-full aspect-[16/10] object-cover transform transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
           </a>
@@ -60,6 +61,8 @@ export default function ProjectCard({ work, reverse = false, index = 0 }) {
             <img
               src={work.image}
               alt={work.title}
+              loading="lazy"
+              decoding="async"
               className="w-full aspect-[16/10] object-cover transform transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             />
           </div>
@@ -74,7 +77,7 @@ export default function ProjectCard({ work, reverse = false, index = 0 }) {
       >
         {/* Large faded index number for visual depth */}
         <span
-          className={`absolute -top-10 ${
+          className={`hidden md:block absolute -top-12 ${
             reverse ? 'right-0' : 'left-0'
           } text-8xl font-bold heading-text text-white/[0.05] pointer-events-none select-none leading-none`}
         >

@@ -16,11 +16,15 @@ function CustomCursor() {
   const [isHovered, setIsHovered] = useState(false);
   const isHoveredRef = useRef(false);
 
+  // Hide cursor when leaving viewport, reveal on move
+  const [hasMoved, setHasMoved] = useState(false);
+
   useEffect(() => {
-    // Hide on touch devices
+    // Hide on touch devices or reduced motion
     const isTouchDevice =
       'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    if (isTouchDevice) return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isTouchDevice || prefersReducedMotion) return;
 
     setVisible(true);
 
@@ -33,6 +37,7 @@ function CustomCursor() {
     const onMouseMove = (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+      setHasMoved(true);
 
       const target = e.target;
       const clickable =
@@ -40,8 +45,7 @@ function CustomCursor() {
           target.closest('a') ||
           target.closest('button') ||
           target.closest('[role="button"]') ||
-          target.closest('.group\\/skill') ||
-          window.getComputedStyle(target).cursor === 'pointer'
+          target.closest('.group\\/skill')
         );
       
       const hovered = Boolean(clickable);
@@ -49,6 +53,10 @@ function CustomCursor() {
         isHoveredRef.current = hovered;
         setIsHovered(hovered);
       }
+    };
+
+    const onMouseLeave = () => {
+      setHasMoved(false);
     };
 
     const animate = () => {
@@ -64,10 +72,12 @@ function CustomCursor() {
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
+    document.addEventListener('mouseleave', onMouseLeave);
     animationId = requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseleave', onMouseLeave);
       cancelAnimationFrame(animationId);
     };
   }, []);
@@ -87,10 +97,11 @@ function CustomCursor() {
         backgroundColor: isHovered ? 'rgba(211, 233, 122, 0.15)' : 'var(--color-primary)',
         border: isHovered ? '1.5px solid var(--color-primary)' : 'none',
         boxShadow: isHovered ? '0 0 15px rgba(211, 233, 122, 0.4)' : 'none',
+        opacity: hasMoved ? 1 : 0,
         pointerEvents: 'none',
         zIndex: 9999,
         mixBlendMode: isHovered ? 'normal' : 'difference',
-        transition: 'width 0.25s cubic-bezier(0.16, 1, 0.3, 1), height 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border 0.25s ease, box-shadow 0.25s ease',
+        transition: 'opacity 0.2s ease, width 0.25s cubic-bezier(0.16, 1, 0.3, 1), height 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border 0.25s ease, box-shadow 0.25s ease',
         willChange: 'transform',
       }}
     />

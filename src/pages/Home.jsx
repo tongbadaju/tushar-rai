@@ -42,7 +42,7 @@ export default function Home() {
                 HERO SECTION
             ═══════════════════════════════════════════ */}
             <section className="min-h-[88vh] flex flex-col justify-center relative py-12 md:py-20">
-                <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center max-w-7xl w-full mx-auto px-4 sm:px-6">
+                <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
 
                     {/* Left — Text */}
                     <div className="space-y-8 animate-slide-up">
@@ -137,12 +137,12 @@ export default function Home() {
 
                     {/* Right — Avatar */}
                     <div className="w-full flex justify-center md:justify-end animate-fade-in animation-delay-200">
-                        <div className="relative group">
+                        <div className="relative group w-full max-w-xs sm:max-w-sm">
                             <div className="absolute -inset-3 bg-gradient-to-tr from-[var(--color-primary)]/20 via-transparent to-[var(--color-primary)]/10 rounded-3xl blur-2xl opacity-60 group-hover:opacity-90 transition-opacity duration-700" />
                             <img 
                                 width="384" 
                                 height="480" 
-                                className="relative sm:max-w-sm w-full rounded-2xl border border-white/10 group-hover:border-[var(--color-primary)]/30 shadow-2xl object-cover transition-all duration-500" 
+                                className="relative w-full aspect-[4/5] rounded-2xl border border-white/10 group-hover:border-[var(--color-primary)]/30 shadow-2xl object-cover transition-all duration-500" 
                                 src="images/avatar.avif" 
                                 alt="Tushar Rai" 
                                 fetchpriority="high"
@@ -173,7 +173,7 @@ export default function Home() {
                 SKILLS / TOOLKIT SECTION — Smooth Infinite Marquee
             ═══════════════════════════════════════════ */}
             <section className="py-20 md:py-28 overflow-hidden">
-                <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 mb-12">
+                <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mb-12">
                     <div className="space-y-2 reveal">
                         <p className="text-xs tracking-[0.25em] uppercase text-[var(--color-primary)] font-medium">
                             Toolkit
@@ -216,7 +216,7 @@ export default function Home() {
                 FEATURED PROJECTS SECTION
             ═══════════════════════════════════════════ */}
             <section className="py-20 md:py-28">
-                <div className="max-w-7xl w-full mx-auto px-4 sm:px-6">
+                <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
 
                     {/* Section header */}
                     <div className="space-y-2 mb-16 reveal">
@@ -230,9 +230,7 @@ export default function Home() {
 
                     <div className="space-y-20 md:space-y-28">
                         {projectsToShow.map((work, index) => (
-                            <div key={index} className="reveal">
-                                <ProjectCard work={work} reverse={index % 2 === 1} index={index} />
-                            </div>
+                            <ProjectCard key={work.title} work={work} reverse={index % 2 === 1} index={index} />
                         ))}
                     </div>
 

@@ -1,5 +1,5 @@
 import React from 'react'
-import { profile, social, about, experiences, education } from '../content'
+import { profile, about, experiences, education } from '../content'
 import SEO from '../components/SEO';
 
 export default function About() {
@@ -15,8 +15,8 @@ export default function About() {
       {/* ── ABOUT HERO ── */}
       <section className="py-16 lg:py-24">
         {/* Big dramatic heading */}
-        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6">
-          <h1 className="text-7xl sm:text-8xl lg:text-9xl font-semibold heading-text animate-slide-up">
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-7xl sm:text-8xl lg:text-9xl font-semibold heading-text leading-none animate-slide-up">
             <span className="bg-gradient-to-r from-[var(--color-primary)] via-[var(--color-accent-soft,var(--color-primary))] to-[var(--color-primary)] bg-clip-text text-transparent">
               ABOUT
             </span>
@@ -24,23 +24,23 @@ export default function About() {
         </div>
 
         {/* Two-column intro */}
-        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 mt-10">
-          <div className="grid md:grid-cols-2 gap-10 lg:gap-16 animate-slide-up delay-1">
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-16 animate-slide-up delay-1">
             {/* Left — short intro */}
-            <p className="text-lg font-medium text-[var(--text-primary)] leading-relaxed">
-              I am a front-end developer and entrepreneur based in Sikkim,
+            <p className="text-lg md:text-xl font-medium text-[var(--text-primary)] leading-relaxed text-balance">
+              I am a front-end developer based in Sikkim,
               building accessible digital experiences with a focus on craft and detail.
             </p>
 
             {/* Right — description */}
-            <p className="text-[var(--text-secondary)] text-sm leading-relaxed">
+            <p className="text-[var(--text-secondary)] text-sm md:text-base leading-relaxed">
               {about.description}
             </p>
           </div>
         </div>
 
         {/* Wide image with hover zoom */}
-        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 mt-12">
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-12">
           <div className="relative rounded-2xl overflow-hidden group animate-fade-in delay-2 border border-white/10">
             <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-primary)]/10 via-transparent to-transparent z-10 pointer-events-none" />
             <img
@@ -52,15 +52,15 @@ export default function About() {
         </div>
 
         {/* Quick stats/details row */}
-        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 mt-8">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-6 border-y border-white/10 text-center sm:text-left">
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 py-6 border-y border-white/10 text-center sm:text-left">
             <div>
               <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1">Location</p>
               <p className="text-sm font-medium text-[var(--text-primary)]">{profile.location}</p>
             </div>
             <div>
               <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1">Education</p>
-              <p className="text-sm font-medium text-[var(--text-primary)]">BTech in CSE (2021-2025)</p>
+              <p className="text-sm font-medium text-[var(--text-primary)]">BTech in CSE (2021–2025)</p>
             </div>
             <div>
               <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1">Status</p>
@@ -75,10 +75,10 @@ export default function About() {
 
       {/* ── EXPERIENCE SECTION ── */}
       <section className="py-20 md:py-28">
-        <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start max-w-7xl w-full mx-auto px-4 sm:px-6">
+        <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Left heading */}
-          <div className="space-y-2 reveal">
+          <div className="space-y-2 md:sticky md:top-28 reveal">
             <p className="text-xs uppercase tracking-[0.25em] font-medium text-[var(--color-primary)]">Experience</p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold heading-text">
               Where I've<br/>worked.
@@ -120,7 +120,7 @@ export default function About() {
                   <div className={`pt-1.5 flex-1 ${isNotLast ? 'min-h-[125px] pb-10' : 'pb-0'}`}>
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
                       <h3 className="font-semibold text-base text-white group-hover:text-[var(--color-primary)] transition-colors duration-300">{exp.title}</h3>
-                      <p className="text-xs font-mono text-[var(--text-muted)]">{exp.date}</p>
+                      <p className="text-xs font-mono text-[var(--text-muted)] whitespace-nowrap">{exp.date}</p>
                     </div>
 
                     {exp.organization && (
@@ -151,10 +151,10 @@ export default function About() {
 
       {/* ── EDUCATION SECTION ── */}
       <section className="py-20 md:py-28">
-        <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start max-w-7xl w-full mx-auto px-4 sm:px-6">
+        <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Left heading */}
-          <div className="space-y-2 reveal">
+          <div className="space-y-2 md:sticky md:top-28 reveal">
             <p className="text-xs uppercase tracking-[0.25em] font-medium text-[var(--color-primary)]">Education</p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold heading-text">
               Academic<br/>background.
@@ -190,7 +190,7 @@ export default function About() {
                   <div className={`pt-1.5 flex-1 ${isNotLast ? 'min-h-[125px] pb-10' : 'pb-0'}`}>
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
                       <h3 className="font-semibold text-base text-white group-hover:text-[var(--color-primary)] transition-colors duration-300">{edu.degree}</h3>
-                      <p className="text-xs font-mono text-[var(--text-muted)]">{edu.date}</p>
+                      <p className="text-xs font-mono text-[var(--text-muted)] whitespace-nowrap">{edu.date}</p>
                     </div>
 
                     <p className="text-sm text-[var(--color-primary)] font-medium">{edu.institution}</p>

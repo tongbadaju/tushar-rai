@@ -40,10 +40,24 @@ const iconMap = {
 export default function Footer() {
     const [copied, setCopied] = React.useState(false);
 
-    const handleCopy = () => {
-        navigator.clipboard.writeText(profile.email);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+    const handleCopy = async () => {
+        try {
+            await navigator.clipboard.writeText(profile.email);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            // Fallback for older browsers / restricted contexts
+            const textArea = document.createElement('textarea');
+            textArea.value = profile.email;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        }
     };
 
     return (
@@ -52,25 +66,25 @@ export default function Footer() {
             <div className="gradient-separator" />
             
             {/* CTA Section */}
-            <section className="py-24 lg:py-32">
-                <div id="contact" className="max-w-7xl w-full mx-auto px-4">
+            <section className="py-20 md:py-28 lg:py-32">
+                <div id="contact" className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
                     
                     {/* Big CTA Heading */}
                     <div className="reveal">
-                        <h2 className="text-6xl lg:text-8xl font-bold heading-text leading-none tracking-tight">
+                        <h2 className="text-5xl sm:text-6xl lg:text-8xl font-bold heading-text leading-none tracking-tight">
                             LET'S WORK
                         </h2>
-                        <h2 className="text-6xl lg:text-8xl font-bold heading-text leading-none tracking-tight mt-2">
+                        <h2 className="text-5xl sm:text-6xl lg:text-8xl font-bold heading-text leading-none tracking-tight mt-2">
                             TOGET<span className="text-[var(--color-primary)]">HER</span>
                         </h2>
                     </div>
 
                     {/* Email + Copy */}
-                    <div className="reveal mt-12" style={{ transitionDelay: '100ms' }}>
-                        <div className="flex items-center gap-4 flex-wrap">
+                    <div className="reveal mt-10 md:mt-12" style={{ transitionDelay: '100ms' }}>
+                        <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
                             <a 
                                 href={`mailto:${profile.email}`}
-                                className="text-2xl md:text-3xl lg:text-4xl font-bold hover:text-[var(--color-primary)] transition-colors duration-300"
+                                className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold break-all sm:break-normal hover:text-[var(--color-primary)] transition-colors duration-300"
                             >
                                 {profile.email}
                             </a>
@@ -158,7 +172,7 @@ export default function Footer() {
             {/* Bottom Bar */}
             <div className="gradient-separator" />
             <section className="py-6">
-                <div className="max-w-7xl w-full mx-auto px-4 flex items-center justify-between">
+                <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
                     <p className="text-xs text-[var(--text-muted)]">
                         © {new Date().getFullYear()} Tushar Rai. All rights reserved.
                     </p>

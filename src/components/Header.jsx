@@ -1,28 +1,43 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { social } from '../content';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { pathname } = useLocation();
 
   // Track scroll position for header styling
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // Close mobile menu on route change
   useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    setIsMenuOpen(false);
+  }, [pathname]);
+
+  // Close mobile menu on Escape key & lock body scroll when open
+  useEffect(() => {
+    if (!isMenuOpen) {
       document.body.style.overflow = '';
+      return;
     }
-    return () => { document.body.style.overflow = ''; };
+
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isMenuOpen]);
 
   const navItems = [
@@ -32,71 +47,78 @@ export default function Header() {
     { label: 'Contact', path: '#contact' }
   ];
 
-  // Scroll to the bottom of the page.
+  // Scroll to the contact section at the bottom of the page.
   const handleScrollToFooter = (e) => {
-    e.preventDefault(); 
-    window.scrollTo({
-      top: document.documentElement.scrollHeight,
-      behavior: 'smooth',
-    });
+    e.preventDefault();
     setIsMenuOpen(false);
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: 'smooth',
+      });
+    }
   };
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'glass-header shadow-lg' : 'bg-transparent'
-    }`}>
-      <nav className="max-w-7xl w-full mx-auto flex items-center justify-between py-4 px-4 sm:px-6 lg:px-8">
-        {/* Logo */}
-        <NavLink 
-          to="/" 
-          className="hover:opacity-80 transition-opacity duration-300"
-          aria-label="Tushar Rai Portfolio"
-        >
-          <img src="/logo.svg" alt="TR" className="h-7 w-7" />
-        </NavLink>
+    <>
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled ? 'glass-header shadow-lg' : 'bg-transparent'
+      }`}>
+        <nav className="max-w-7xl w-full mx-auto flex items-center justify-between py-4 px-4 sm:px-6 lg:px-8">
+          {/* Logo */}
+          <NavLink 
+            to="/" 
+            className="hover:opacity-80 transition-opacity duration-300"
+            aria-label="Tushar Rai Portfolio"
+          >
+            <img src="/logo.svg" alt="TR" className="h-7 w-7" />
+          </NavLink>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-1">
-          {navItems.map(({ label, path }) => {
-            if (path.startsWith('#')) {
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-1">
+            {navItems.map(({ label, path }) => {
+              if (path.startsWith('#')) {
+                return (
+                  <a
+                    key={label}
+                    href={path}
+                    onClick={handleScrollToFooter}
+                    className="relative px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--color-primary)] transition-colors"
+                  >
+                    {label}
+                  </a>
+                );
+              }
               return (
-                <a
+                <NavLink
                   key={label}
-                  href={path}
-                  onClick={handleScrollToFooter}
-                  className="relative px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--color-primary)] transition-colors"
+                  to={path}
+                  className={({ isActive }) =>
+                    `relative px-4 py-2 text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'text-[var(--color-primary)] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:rounded-full after:bg-[var(--color-primary)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--color-primary)]'
+                    }`
+                  }
                 >
                   {label}
-                </a>
+                </NavLink>
               );
-            }
-            return (
-              <NavLink
-                key={label}
-                to={path}
-                className={({ isActive }) =>
-                  `relative px-4 py-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'text-[var(--color-primary)] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:rounded-full after:bg-[var(--color-primary)]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--color-primary)]'
-                  }`
-                }
-              >
-                {label}
-              </NavLink>
-            );
-          })}
-        </div>
+            })}
+          </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          className="md:hidden size-10 flex justify-center items-center rounded-lg hover:bg-white/5 transition-colors"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-expanded={isMenuOpen}
-          aria-label="Toggle navigation"
-        >
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            className="md:hidden relative size-10 flex justify-center items-center rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            aria-label="Toggle navigation"
+          >
             <span className="sr-only">Toggle navigation</span>
             <svg 
               className={`size-5 transition-transform duration-300 ${isMenuOpen ? 'rotate-90 opacity-0' : 'rotate-0 opacity-100'}`} 
@@ -122,24 +144,28 @@ export default function Header() {
               <path d="m6 6 12 12" />
             </svg>
           </button>
-      </nav>
+        </nav>
 
-      {/* Gradient bottom border on scroll */}
-      {isScrolled && <div className="gradient-separator" />}
+        {/* Gradient bottom border on scroll */}
+        {isScrolled && <div className="gradient-separator" />}
+      </header>
 
-      {/* Mobile Menu — Full-screen overlay with solid dark background */}
+      {/* Mobile Menu — Sibling of <header> so backdrop-filter never clips fixed overlay */}
       <div 
-        className={`md:hidden fixed inset-0 z-50 w-full h-[100dvh] bg-[#0a0a0a] flex flex-col justify-between overflow-y-auto transition-opacity duration-300 ${
+        id="mobile-menu"
+        aria-hidden={!isMenuOpen}
+        className={`md:hidden fixed inset-0 z-[60] w-full h-[100dvh] bg-[#0a0a0a] flex flex-col justify-between overflow-y-auto transition-opacity duration-300 ${
           isMenuOpen 
-            ? 'opacity-100 pointer-events-auto' 
-            : 'opacity-0 pointer-events-none'
+            ? 'opacity-100 pointer-events-auto visible' 
+            : 'opacity-0 pointer-events-none invisible'
         }`}
       >
         {/* Close button inside overlay */}
-        <div className="flex items-center justify-between py-4 px-4 sm:px-6">
+        <div className="shrink-0 flex items-center justify-between py-4 px-4 sm:px-6">
           <NavLink 
             to="/" 
             onClick={() => setIsMenuOpen(false)}
+            tabIndex={isMenuOpen ? 0 : -1}
             className="hover:opacity-80 transition-opacity duration-300"
             aria-label="Home"
           >
@@ -147,7 +173,8 @@ export default function Header() {
           </NavLink>
           <button
             type="button"
-            className="size-10 flex justify-center items-center rounded-lg hover:bg-white/5 transition-colors"
+            tabIndex={isMenuOpen ? 0 : -1}
+            className="size-10 flex justify-center items-center rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
             onClick={() => setIsMenuOpen(false)}
             aria-label="Close navigation"
           >
@@ -177,6 +204,7 @@ export default function Header() {
                 <a
                   key={label}
                   href={path}
+                  tabIndex={isMenuOpen ? 0 : -1}
                   onClick={handleScrollToFooter}
                   className={`text-3xl heading-text tracking-wider text-[var(--text-secondary)] hover:text-[var(--color-primary)] transition-colors ${animClass}`}
                 >
@@ -188,6 +216,7 @@ export default function Header() {
               <NavLink
                 key={label}
                 to={path}
+                tabIndex={isMenuOpen ? 0 : -1}
                 onClick={() => setIsMenuOpen(false)}
                 className={({ isActive }) =>
                   `text-3xl heading-text tracking-wider transition-colors ${animClass} ${
@@ -206,12 +235,13 @@ export default function Header() {
         {/* Social links at bottom of mobile menu (ample clearance above browser bars) */}
         <div 
           className={`shrink-0 pt-2 flex items-center justify-center gap-6 ${isMenuOpen ? 'animate-slide-up delay-5' : 'opacity-0'}`}
-          style={{ paddingBottom: 'max(2rem, calc(env(safe-area-inset-bottom, 0px) + 2rem))' }}
+          style={{ paddingBottom: 'max(2.5rem, calc(env(safe-area-inset-bottom, 0px) + 2rem))' }}
         >
           {social.map(({ name, link }) => (
             <a
               key={name}
               href={link}
+              tabIndex={isMenuOpen ? 0 : -1}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--color-primary)] transition-colors py-1.5 px-2"
@@ -221,6 +251,6 @@ export default function Header() {
           ))}
         </div>
       </div>
-    </header>
+    </>
   );
 }

@@ -42,9 +42,9 @@ export default function Works() {
       />
 
       {/* Header Section */}
-      <section className="py-20 lg:py-28">
-        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6">
-          <div className="reveal">
+      <section className="py-16 lg:py-24">
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="animate-slide-up">
             <p className="section-title mb-4">Portfolio</p>
             <h1 className="text-7xl sm:text-8xl lg:text-9xl font-bold heading-text leading-none">
               W<span className="text-[var(--color-primary)]">O</span>RKS
@@ -52,34 +52,37 @@ export default function Works() {
           </div>
 
           <div className="mt-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-            <div className="reveal max-w-lg" style={{ transitionDelay: '100ms' }}>
+            <div className="animate-slide-up delay-1 max-w-lg">
               <p className="text-[var(--text-secondary)] text-base leading-relaxed">
                 A collection of projects I've built. Explore my work and see my dedication to building accessible, high-performance digital experiences.
               </p>
             </div>
-            <div className="reveal" style={{ transitionDelay: '200ms' }}>
+            <div className="animate-slide-up delay-2">
               <p className="text-xs font-mono tracking-widest uppercase text-[var(--text-muted)]">
-                {filteredWorks.length} of {works.length} Projects Shown
+                {filteredWorks.length} of {works.length} Projects
               </p>
             </div>
           </div>
 
           {/* Interactive Category Filter Tabs */}
-          <div className="flex flex-wrap gap-2.5 mt-10 reveal" style={{ transitionDelay: '300ms' }}>
+          <div className="flex flex-wrap gap-2.5 mt-10 animate-slide-up delay-3" role="tablist" aria-label="Filter projects by category">
             {categories.map((cat) => {
               const isActive = selectedCategory === cat.id;
               return (
                 <button
                   key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 cursor-pointer ${
                     isActive
-                      ? 'bg-[var(--color-primary)] text-black font-semibold shadow-[0_0_15px_rgba(211,233,122,0.3)] scale-105'
+                      ? 'bg-[var(--color-primary)] text-black font-semibold shadow-[0_0_15px_rgba(211,233,122,0.3)]'
                       : 'bg-white/[0.04] border border-white/10 text-[var(--text-secondary)] hover:border-[var(--color-primary)]/40 hover:text-white'
                   }`}
                 >
                   <span>{cat.label}</span>
-                  <span className={`text-[11px] px-1.5 py-0.5 rounded-full ${
+                  <span className={`text-[11px] px-1.5 py-0.5 rounded-full tabular-nums ${
                     isActive ? 'bg-black/20 text-black' : 'bg-white/10 text-[var(--text-muted)]'
                   }`}>
                     {cat.count}
@@ -96,16 +99,16 @@ export default function Works() {
 
       {/* Projects Grid */}
       <section className="py-20 md:py-28">
-        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6">
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-20 md:space-y-28">
             {filteredWorks.map((work, index) => (
-              <div 
-                key={work.title} 
-                className="animate-fade-in" 
-                style={{ animationDuration: '0.4s' }}
-              >
-                <ProjectCard work={work} reverse={index % 2 === 1} index={index} />
-              </div>
+              <ProjectCard
+                key={`${selectedCategory}-${work.title}`}
+                work={work}
+                reverse={index % 2 === 1}
+                index={index}
+                animateOnMount
+              />
             ))}
           </div>
         </div>
