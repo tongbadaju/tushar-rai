@@ -104,6 +104,16 @@ const skills = [
 
 const works = [
   {
+    title: 'Sikkim Pharmacy Registry',
+    description:
+      'Public registry and compliance portal for licensed retail pharmacies and hospital dispensaries across Sikkim. Features weekly stock and pricing disclosures, SSPC pharmacist rosters, citizen issue reporting, and an RLS-protected owner portal backed by Supabase Auth and PostgreSQL.',
+    year: 2026,
+    role: 'Full-Stack Developer',
+    image: 'images/works/spr.avif',
+    demo: 'https://spr-sikkim.vercel.app',
+    techStack: 'React, Vite, TailwindCSS, Supabase',
+  },
+  {
     title: 'Excise Dept Website Revamp',
     description:
       "Collaborated with a team to revamp the Government of Sikkim's Excise Department website, delivering a scalable full-stack solution. Built secure, role-based dashboards and a responsive, accessible UI. Automated license workflows with API-driven forms and dynamic data handling and improved the overall user experience.",
@@ -131,16 +141,6 @@ const works = [
     image: 'images/works/sikkimpedia.avif',
     demo: 'https://sikkimpedia.vercel.app',
     techStack: 'React, Vite, TailwindCSS, Supabase'
-  },
-  {
-    title: 'Sikkim Pharmacy Registry',
-    description:
-      'Public registry and compliance portal for licensed retail pharmacies and hospital dispensaries across Sikkim. Features weekly stock and pricing disclosures, SSPC pharmacist rosters, citizen issue reporting, and an RLS-protected owner portal backed by Supabase Auth and PostgreSQL.',
-    year: 2026,
-    role: 'Full-Stack Developer',
-    image: 'images/works/spr.avif',
-    demo: 'https://spr-sikkim.vercel.app',
-    techStack: 'React, Vite, TailwindCSS, Supabase',
   },
   {
     title: 'Designer Portfolio',
@@ -219,13 +219,6 @@ const education = [
     institution: 'Sikkim Manipal Institute of Technology',
     date: '2021 - 2025',
     icon: 'images/depts/manipal.png',
-    iconType: 'img',
-  },
-  {
-    degree: 'Intermediate Education',
-    institution: 'Govt. Senior Secondary School, Sadam',
-    date: '2019 - 2021',
-    icon: 'images/depts/sikkim-seal.png',
     iconType: 'img',
   },
 ]

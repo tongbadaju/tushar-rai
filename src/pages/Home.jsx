@@ -1,258 +1,353 @@
-import React from 'react';
-import { skills, works, profile, social, about } from '../content';
-import { NavLink } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { profile, about, works } from '../content';
 import ProjectCard from '../components/ProjectCard';
+import TechLogos from '../components/TechLogos';
 import SEO from '../components/SEO';
 
+const services = [
+  {
+    index: '001',
+    title: 'FRONTEND ENGINEERING',
+    description:
+      'Building responsive, accessible interfaces in React, Angular, and TypeScript with disciplined typography and clean state management.',
+    preview: 'images/works/niten-design.avif',
+    target: 'projects',
+  },
+  {
+    index: '002',
+    title: 'BACKEND & APIS',
+    description:
+      'Designing relational PostgreSQL schemas, Django REST APIs, JWT authentication, and row-level security policies in Supabase.',
+    preview: 'images/works/healthhub.avif',
+    target: 'projects',
+  },
+  {
+    index: '003',
+    title: 'FULL-STACK PLATFORMS',
+    description:
+      'Delivering end-to-end web products from Figma architecture and role-based dashboards to production deployment.',
+    preview: 'images/works/spr.avif',
+    target: 'projects',
+  },
+];
+
 export default function Home() {
-    const projectsToShow = works.slice(0, 3);
-    const reversedSkills = [...skills].reverse();
-    // Offset skills for mobile 3rd row so it starts with a different sequence
-    const shiftedSkills = [...skills.slice(6), ...skills.slice(0, 6)];
+  const [activeService, setActiveService] = useState(null);
 
-    const renderSkillItem = (skill, key) => (
-        <a
-            key={key}
-            href={skill.site || "#"}
-            target={skill.site ? "_blank" : "_self"}
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-4 py-2 hover:scale-110 transition-all duration-300 flex-shrink-0 group/skill cursor-pointer"
-        >
-            <img
-                src={skill.icon}
-                alt={`${skill.name} logo`}
-                className="w-6 h-6 md:w-8 md:h-8 object-contain opacity-75 group-hover/skill:opacity-100 transition-all duration-300 group-hover/skill:drop-shadow-[0_0_10px_rgba(211,233,122,0.4)]"
-            />
-            <span className="text-sm md:text-base font-medium text-[var(--text-secondary)] group-hover/skill:text-[var(--color-primary)] capitalize whitespace-nowrap transition-colors duration-300">
-                {skill.name}
-            </span>
-        </a>
-    );
+  const scrollToSection = (e, id) => {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
 
-    return (
-        <div className="pt-16">
-            <SEO 
-              title="Tushar Rai | Front-End Developer" 
-              description={about.shortDescription} 
-              name={profile.name} 
-              type="website" 
-            />
+  return (
+    <div className="bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+      <SEO
+        title="Tushar Rai — Full-Stack Web Developer"
+        description={about.shortDescription}
+        name={profile.name}
+        type="website"
+      />
 
-            {/* ═══════════════════════════════════════════
-                HERO SECTION
-            ═══════════════════════════════════════════ */}
-            <section className="min-h-[88vh] flex flex-col justify-center relative py-12 md:py-20">
-                <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+      {/* ═══════════════════════════════════════════════════════
+          HERO SECTION (Asymmetric Swiss Editorial)
+      ═══════════════════════════════════════════════════════ */}
+      <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-14 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left: Oversized Display Headline */}
+          <div className="lg:col-span-7 lg:pt-24 animate-slide-up min-w-0">
+            <h1 className="font-display text-[2.5rem] sm:text-6xl md:text-7xl lg:text-[4.65rem] xl:text-[5.25rem] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] text-[var(--ink-primary)] break-words">
+              FULL-STACK
+              <br className="sm:hidden" /> WEB
+              <br />
+              &lt;DEVE-LOPER&gt;
+            </h1>
+          </div>
 
-                    {/* Left — Text */}
-                    <div className="space-y-8 animate-slide-up">
-                        <div className="space-y-4">
-                            <p className="text-xs tracking-[0.25em] uppercase text-[var(--color-primary)] font-medium">
-                                Front-End Developer
-                            </p>
+          {/* Right: Circular Portrait + Intro + Bio + Scroll Down */}
+          <div className="lg:col-span-5 flex flex-col gap-5 sm:gap-6 min-w-0">
+            <div className="flex justify-end lg:justify-start">
+              <div className="w-24 h-24 sm:w-36 sm:h-36 lg:w-40 lg:h-40 rounded-full overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-elevated)] shrink-0 animate-scale-in delay-1">
+                <img
+                  src="images/avatar.avif"
+                  alt="Tushar Rai"
+                  width="160"
+                  height="160"
+                  fetchPriority="high"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-[var(--ease-editorial)] hover:scale-105"
+                />
+              </div>
+            </div>
 
-                            <h1 className="text-6xl sm:text-7xl lg:text-9xl font-bold heading-text leading-[0.9] tracking-tight">
-                                TUSHAR<br/>
-                                <span className="text-gradient-primary">RAI</span>
-                            </h1>
+            <p className="text-lg sm:text-xl font-semibold leading-snug tracking-[-0.015em] text-[var(--ink-primary)] max-w-md animate-slide-up delay-2">
+              I&apos;m {profile.name}, a full-stack web developer building modern web applications.
+            </p>
 
-                            <p className="text-[var(--text-secondary)] text-base md:text-lg max-w-lg leading-relaxed pt-1">
-                                {about.shortDescription}
-                            </p>
-                        </div>
+            <p className="text-sm text-[var(--ink-secondary)] leading-relaxed max-w-md animate-slide-up delay-3">
+              {about.description}
+            </p>
 
-                        {/* CTA Row */}
-                        <div className="flex gap-3 items-center">
-                            <a
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                href={profile.resume}
-                                className="inline-flex items-center gap-2 bg-[var(--color-primary)] px-6 py-3 rounded-full text-black font-semibold text-sm hover:glow-primary hover:scale-105 transition-all duration-300"
-                            >
-                                <span>Resume</span>
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    strokeWidth="2"
-                                    stroke="currentColor"
-                                    className="size-4"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"
-                                    />
-                                </svg>
-                            </a>
-
-                            <a
-                                className="w-11 h-11 rounded-full bg-[var(--bg-card)] border border-white/10 flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-primary)]/30 hover:scale-105 transition-all duration-300"
-                                href={social[1].link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="LinkedIn profile"
-                            >
-                                <svg
-                                    viewBox="0 0 512 512"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"
-                                    className="w-5 h-5"
-                                >
-                                    <path
-                                        fillRule="evenodd"
-                                        clipRule="evenodd"
-                                        d="M116.504,500.219V170.654H6.975v329.564H116.504L116.504,500.219z
-                                            M61.751,125.674c38.183,0,61.968-25.328,61.968-56.953c-0.722-32.328-23.785-56.941-61.252-56.941
-                                            C24.994,11.781,0.5,36.394,0.5,68.722c0,31.625,23.772,56.953,60.53,56.953H61.751L61.751,125.674z
-                                            M177.124,500.219c0,0,1.437-298.643,0-329.564H286.67v47.794h-0.727c14.404-22.49,40.354-55.533,99.44-55.533
-                                            c72.085,0,126.116,47.103,126.116,148.333v188.971H401.971V323.912c0-44.301-15.848-74.531-55.497-74.531
-                                            c-30.254,0-48.284,20.38-56.202,40.08c-2.897,7.012-3.602,16.861-3.602,26.711v184.047H177.124L177.124,500.219z"
-                                    />
-                                </svg>
-                            </a>
-
-                            <a
-                                className="w-11 h-11 rounded-full bg-[var(--bg-card)] border border-white/10 flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-primary)]/30 hover:scale-105 transition-all duration-300"
-                                href={social[0].link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="GitHub profile"
-                            >
-                                <svg 
-                                    viewBox="0 0 20 20" 
-                                    xmlns="http://www.w3.org/2000/svg" 
-                                    fill="currentColor" 
-                                    className="w-5 h-5"
-                                >
-                                    <g transform="translate(-140.000000, -7559.000000)">
-                                        <g transform="translate(56.000000, 160.000000)">
-                                            <path d="M94,7399 C99.523,7399 104,7403.59 104,7409.253 C104,7413.782 101.138,7417.624 97.167,7418.981 C96.66,7419.082 96.48,7418.762 96.48,7418.489 C96.48,7418.151 96.492,7417.047 96.492,7415.675 C96.492,7414.719 96.172,7414.095 95.813,7413.777 C98.04,7413.523 100.38,7412.656 100.38,7408.718 C100.38,7407.598 99.992,7406.684 99.35,7405.966 C99.454,7405.707 99.797,7404.664 99.252,7403.252 C99.252,7403.252 98.414,7402.977 96.505,7404.303 C95.706,7404.076 94.85,7403.962 94,7403.958 C93.15,7403.962 92.295,7404.076 91.497,7404.303 C89.586,7402.977 88.746,7403.252 88.746,7403.252 C88.203,7404.664 88.546,7405.707 88.649,7405.966 C88.01,7406.684 87.619,7407.598 87.619,7408.718 C87.619,7412.646 89.954,7413.526 92.175,7413.785 C91.889,7414.041 91.63,7414.493 91.54,7415.156 C90.97,7415.418 89.522,7415.871 88.63,7414.304 C88.63,7414.304 88.101,7413.319 87.097,7413.247 C87.097,7413.247 86.122,7413.234 87.029,7413.87 C87.029,7413.87 87.684,7414.185 88.139,7415.37 C88.139,7415.37 88.726,7417.2 91.508,7416.58 C91.513,7417.437 91.522,7418.245 91.522,7418.489 C91.522,7418.76 91.338,7419.077 90.839,7418.982 C86.865,7417.627 84,7413.783 84,7409.253 C84,7403.59 88.478,7399 94,7399" id="github-[#142]"></path>
-                                        </g>
-                                    </g>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* Right — Avatar */}
-                    <div className="w-full flex justify-center md:justify-end animate-fade-in animation-delay-200">
-                        <div className="relative group w-full md:max-w-sm">
-                            <div className="absolute -inset-3 bg-gradient-to-tr from-[var(--color-primary)]/20 via-transparent to-[var(--color-primary)]/10 rounded-3xl blur-2xl opacity-60 group-hover:opacity-90 transition-opacity duration-700" />
-                            <img 
-                                width="384" 
-                                height="480" 
-                                className="relative w-full aspect-[4/5] rounded-2xl border border-white/10 group-hover:border-[var(--color-primary)]/30 shadow-2xl object-cover transition-all duration-500" 
-                                src="images/avatar.avif" 
-                                alt="Tushar Rai" 
-                                fetchpriority="high"
-                            />
-                        </div>
-                    </div>
-
-                </div>
-
-                {/* Scroll indicator */}
-                <div className="hidden sm:flex absolute bottom-4 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--color-primary)] transition-colors">
-                    <span className="text-[10px] tracking-[0.25em] uppercase font-medium">Scroll</span>
-                    <svg
-                        className="w-4 h-4 animate-bounce"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                    </svg>
-                </div>
-            </section>
-
-            {/* Gradient separator */}
-            <div className="gradient-separator" />
-
-            {/* ═══════════════════════════════════════════
-                SKILLS / TOOLKIT SECTION — Smooth Infinite Marquee
-            ═══════════════════════════════════════════ */}
-            <section className="py-20 md:py-28 overflow-hidden">
-                <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-                    <div className="space-y-2 reveal">
-                        <p className="text-xs tracking-[0.25em] uppercase text-[var(--color-primary)] font-medium">
-                            Toolkit
-                        </p>
-                        <h2 className="text-2xl md:text-3xl font-semibold heading-text">
-                            Technologies I work with
-                        </h2>
-                    </div>
-                </div>
-
-                {/* Marquee Row 1 — Left to Right Infinite Stream */}
-                <div className="marquee-container mb-4 md:mb-6">
-                    <div className="marquee-track-left flex gap-6 md:gap-8 pr-6 md:pr-8">
-                        {skills.map((skill, index) => renderSkillItem(skill, `r1-a-${index}`))}
-                        {skills.map((skill, index) => renderSkillItem(skill, `r1-b-${index}`))}
-                    </div>
-                </div>
-
-                {/* Marquee Row 2 — Right to Left Counter Stream */}
-                <div className="marquee-container mb-4 md:mb-0">
-                    <div className="marquee-track-right flex gap-6 md:gap-8 pr-6 md:pr-8">
-                        {reversedSkills.map((skill, index) => renderSkillItem(skill, `r2-a-${index}`))}
-                        {reversedSkills.map((skill, index) => renderSkillItem(skill, `r2-b-${index}`))}
-                    </div>
-                </div>
-
-                {/* Marquee Row 3 — Left to Right (Mobile Only) */}
-                <div className="marquee-container md:hidden">
-                    <div className="marquee-track-left flex gap-6 pr-6">
-                        {shiftedSkills.map((skill, index) => renderSkillItem(skill, `r3-a-${index}`))}
-                        {shiftedSkills.map((skill, index) => renderSkillItem(skill, `r3-b-${index}`))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Gradient separator */}
-            <div className="gradient-separator" />
-
-            {/* ═══════════════════════════════════════════
-                FEATURED PROJECTS SECTION
-            ═══════════════════════════════════════════ */}
-            <section className="py-20 md:py-28">
-                <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-
-                    {/* Section header */}
-                    <div className="space-y-2 mb-16 reveal">
-                        <p className="text-xs tracking-[0.25em] uppercase text-[var(--color-primary)] font-medium">
-                            Selected Work
-                        </p>
-                        <h2 className="text-2xl md:text-3xl font-semibold heading-text">
-                            Featured Projects
-                        </h2>
-                    </div>
-
-                    <div className="space-y-20 md:space-y-28">
-                        {projectsToShow.map((work, index) => (
-                            <ProjectCard key={work.title} work={work} reverse={index % 2 === 1} index={index} />
-                        ))}
-                    </div>
-
-                    <div className="mt-16 md:mt-20 text-center reveal">
-                        <NavLink 
-                            to="/works" 
-                            className="group inline-flex items-center gap-3 text-sm font-semibold px-8 py-3.5 rounded-full border border-[var(--color-primary)]/30 text-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-black hover:glow-primary-sm transition-all duration-300"
-                        >
-                            <span>View All Projects</span>
-                            <svg 
-                                className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" 
-                                fill="none" 
-                                stroke="currentColor" 
-                                viewBox="0 0 24 24"
-                            >
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </NavLink>
-                    </div>
-                </div>
-
-            </section>
+            <div className="pt-2 animate-fade-in delay-4">
+              <a
+                href="#services"
+                onClick={(e) => scrollToSection(e, 'services')}
+                className="group inline-flex items-center gap-2 text-xs font-medium text-[var(--ink-primary)] hover:opacity-70"
+              >
+                <span>Scroll down</span>
+                <span aria-hidden="true" className="inline-block animate-scroll-bob">↓</span>
+              </a>
+            </div>
+          </div>
         </div>
-    );
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════
+          (001) SERVICES — Interactive Hover-Reveal List
+      ═══════════════════════════════════════════════════════ */}
+      <section id="services" className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-20">
+        <div className="border-t border-[var(--border-hairline)] pt-10 sm:pt-14">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-12 reveal">
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-[-0.03em] flex items-baseline gap-2.5">
+              <span className="text-xs sm:text-sm font-medium text-[var(--ink-secondary)] tracking-normal tabular-nums">
+                (001)
+              </span>
+              <span>SERVICES</span>
+            </h2>
+
+            <a
+              href="#contact"
+              onClick={(e) => scrollToSection(e, 'contact')}
+              className="inline-flex items-center justify-center rounded-full border border-[var(--ink-primary)] px-5 py-2 text-xs font-medium uppercase tracking-[0.06em] text-[var(--ink-primary)] hover:bg-[var(--ink-primary)] hover:text-[var(--bg-canvas)]"
+            >
+              SEND A MESSAGE
+            </a>
+          </div>
+
+          <div
+            className="border-t border-[var(--border-hairline)]"
+            onMouseLeave={() => setActiveService(null)}
+          >
+            {services.map((service, idx) => {
+              const isActive = activeService === idx;
+              return (
+                <div
+                  key={service.index}
+                  onMouseEnter={() => setActiveService(idx)}
+                  onFocus={() => setActiveService(idx)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget)) {
+                      setActiveService(null);
+                    }
+                  }}
+                  onClick={() => setActiveService((prev) => (prev === idx ? null : idx))}
+                  style={{ transitionDelay: `${idx * 80}ms` }}
+                  className={`reveal relative border-b border-[var(--border-hairline)] py-8 sm:py-10 px-2 sm:px-3 -mx-2 sm:-mx-3 transition-colors duration-300 cursor-pointer group ${
+                    isActive ? 'bg-[var(--bg-elevated)]/55' : 'hover:bg-[var(--bg-elevated)]/35'
+                  }`}
+                >
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start md:items-center">
+                    <div className="md:col-span-2">
+                      <span className="text-xs font-medium tabular-nums text-[var(--ink-secondary)]">
+                        {service.index}
+                      </span>
+                    </div>
+
+                    <div className="md:col-span-6 relative md:pr-52 lg:pr-56 min-w-0">
+                      <button
+                        type="button"
+                        aria-expanded={isActive}
+                        className={`text-left inline-flex items-center gap-3 font-display text-xl sm:text-3xl lg:text-[2.25rem] xl:text-[2.5rem] font-bold uppercase tracking-[-0.02em] leading-tight text-[var(--ink-primary)] transition-transform duration-300 ease-[var(--ease-editorial)] cursor-pointer break-words ${
+                          isActive ? 'md:translate-x-2' : ''
+                        }`}
+                      >
+                        <span>{service.title}</span>
+                        <span
+                          aria-hidden="true"
+                          className={`hidden md:inline-block text-lg font-sans transition-all duration-300 ease-[var(--ease-editorial)] ${
+                            isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2'
+                          }`}
+                        >
+                          ↗
+                        </span>
+                      </button>
+
+                      {/* Desktop Floating Preview Card */}
+                      <div
+                        className={`hidden md:block absolute right-0 top-1/2 -translate-y-1/2 z-20 w-44 lg:w-48 aspect-[4/3] bg-[#141414] border border-[var(--ink-primary)] overflow-hidden transition-all duration-500 ease-[var(--ease-editorial)] ${
+                          isActive
+                            ? 'opacity-100 scale-100 pointer-events-auto'
+                            : 'opacity-0 scale-95 pointer-events-none'
+                        }`}
+                      >
+                        <img
+                          src={service.preview}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          className="w-full h-full object-cover opacity-80"
+                        />
+                        <a
+                          href={`#${service.target}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            scrollToSection(e, service.target);
+                          }}
+                          aria-label={`Explore ${service.title}`}
+                          className="absolute inset-0 flex items-center justify-center"
+                        >
+                          <span className="w-11 h-11 rounded-full bg-white text-[#141414] flex items-center justify-center text-sm font-bold hover:scale-105 transition-transform">
+                            ↗
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="md:col-span-4">
+                      <p className="text-xs sm:text-sm leading-relaxed text-[var(--ink-secondary)]">
+                        {service.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Mobile Expanded Compact Preview */}
+                  {isActive && (
+                    <div className="md:hidden mt-5 relative aspect-[16/9] w-full bg-[#141414] border border-[var(--border-hairline)] overflow-hidden animate-fade-in">
+                      <img
+                        src={service.preview}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        className="w-full h-full object-cover opacity-85"
+                      />
+                      <a
+                        href={`#${service.target}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          scrollToSection(e, service.target);
+                        }}
+                        aria-label={`Explore ${service.title}`}
+                        className="absolute inset-0 flex items-center justify-center"
+                      >
+                        <span className="w-11 h-11 rounded-full bg-white text-[#141414] flex items-center justify-center text-sm font-bold">
+                          ↗
+                        </span>
+                      </a>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════
+          (002) RECENT PROJECTS — All 8 Works
+      ═══════════════════════════════════════════════════════ */}
+      <section id="projects" className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-20">
+        <div className="border-t border-[var(--border-hairline)] pt-10 sm:pt-14">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6 sm:mb-8 reveal">
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-[-0.03em] flex items-baseline gap-2.5">
+              <span className="text-xs sm:text-sm font-medium text-[var(--ink-secondary)] tracking-normal tabular-nums">
+                (002)
+              </span>
+              <span>RECENT PROJECTS</span>
+            </h2>
+
+            <Link
+              to="/works"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-[var(--ink-primary)] px-5 py-2 text-xs font-medium uppercase tracking-[0.06em] text-[var(--ink-primary)] hover:bg-[var(--ink-primary)] hover:text-[var(--bg-canvas)] tabular-nums"
+            >
+              <span>ARCHIVE ({String(works.length).padStart(2, '0')})</span>
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </Link>
+          </div>
+
+          <div className="border-t border-[var(--border-hairline)]">
+            {works.slice(0, 3).map((work, index) => (
+              <div
+                key={work.title}
+                className="reveal"
+                style={{ transitionDelay: `${index * 100}ms` }}
+              >
+                <ProjectCard work={work} index={index} />
+              </div>
+            ))}
+          </div>
+
+          <div className="pt-10 flex justify-center sm:justify-start reveal">
+            <Link
+              to="/works"
+              className="group inline-flex items-center gap-2 rounded-full border border-[var(--ink-primary)] px-6 py-3 text-xs font-medium uppercase tracking-[0.06em] text-[var(--ink-primary)] hover:bg-[var(--ink-primary)] hover:text-[var(--bg-canvas)] tabular-nums"
+            >
+              <span>VIEW ALL {String(works.length).padStart(2, '0')} PROJECTS</span>
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════
+          (003) ABOUT ME & CORE STACK
+      ═══════════════════════════════════════════════════════ */}
+      <section id="about" className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-24">
+        <div className="border-t border-[var(--border-hairline)] pt-10 sm:pt-16 space-y-12 sm:space-y-16">
+          <div className="flex flex-wrap items-center justify-between gap-4 reveal">
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-[-0.03em] flex items-baseline gap-2.5">
+              <span className="text-xs sm:text-sm font-medium text-[var(--ink-secondary)] tracking-normal tabular-nums">
+                (003)
+              </span>
+              <span>ABOUT ME</span>
+            </h2>
+
+            <Link
+              to="/about"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-[var(--ink-primary)] px-5 py-2 text-xs font-medium uppercase tracking-[0.06em] text-[var(--ink-primary)] hover:bg-[var(--ink-primary)] hover:text-[var(--bg-canvas)]"
+            >
+              <span>FULL PROFILE</span>
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </Link>
+          </div>
+
+          {/* Spacious 2-column Bio */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start reveal">
+            <div className="lg:col-span-5">
+              <p className="text-xl sm:text-2xl font-semibold leading-snug tracking-[-0.015em] text-[var(--ink-primary)]">
+                Developer based in {profile.location}, India.
+              </p>
+            </div>
+
+            <div className="lg:col-span-6 lg:col-start-7 space-y-6">
+              <p className="text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)]">
+                {about.description}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-6 pt-1 text-xs sm:text-sm">
+                <span className="text-[var(--ink-secondary)] tabular-nums">
+                  BTech CSE · 2021–2025
+                </span>
+                <a
+                  href={profile.resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[var(--ink-primary)] border-b border-[var(--ink-primary)] pb-0.5 hover:opacity-65"
+                >
+                  Resume ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Container-less Tech Logos */}
+          <div className="border-t border-[var(--border-hairline)] pt-10 reveal">
+            <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-[-0.02em] text-[var(--ink-primary)] mb-7">
+              TECHNOLOGIES
+            </h3>
+            <TechLogos />
+          </div>
+        </div>
+      </section>
+
+    </div>
+  );
 }
