@@ -127,7 +127,7 @@ const works = [
     description:
       'An all-in-one digital guide and discovery platform for Sikkim. Curates essential travel routes, local culture, hidden gems, and heritage into a centralized, accessible web experience—designed with fast search and an intuitive, mobile-first interface.',
     year: 2026,
-    role: 'Front-End Developer',
+    role: 'Full-Stack Developer',
     image: 'images/works/sikkimpedia.avif',
     demo: 'https://sikkimpedia.vercel.app',
     techStack: 'React, Vite, TailwindCSS, Supabase'
