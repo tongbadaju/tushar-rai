@@ -95,6 +95,11 @@ const skills = [
         icon: 'icons/vite.svg',
         site: 'https://vitejs.dev/',
     },
+    {
+        name: 'supabase',
+        icon: 'icons/supabase.svg',
+        site: 'http://supabase.com/',
+    },
 ]
 
 const works = [
@@ -125,7 +130,17 @@ const works = [
     role: 'Front-End Developer',
     image: 'images/works/sikkimpedia.avif',
     demo: 'https://sikkimpedia.vercel.app',
-    techStack: 'React, Vite, TailwindCSS'
+    techStack: 'React, Vite, TailwindCSS, Supabase'
+  },
+  {
+    title: 'Sikkim Pharmacy Registry',
+    description:
+      'Public registry and compliance portal for licensed retail pharmacies and hospital dispensaries across Sikkim. Features weekly stock and pricing disclosures, SSPC pharmacist rosters, citizen issue reporting, and an RLS-protected owner portal backed by Supabase Auth and PostgreSQL.',
+    year: 2026,
+    role: 'Full-Stack Developer',
+    image: 'images/works/spr.avif',
+    demo: 'https://spr-sikkim.vercel.app',
+    techStack: 'React, Vite, TailwindCSS, Supabase',
   },
   {
     title: 'Designer Portfolio',
